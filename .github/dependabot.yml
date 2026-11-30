@@ -14,6 +14,9 @@ updates:
       # Smart App Control on the owner's laptop blocks Playwright 1.65's Chromium (D37).
       - dependency-name: playwright
         versions: ['>=1.65.0']
+      # It also blocks the rolldown 1.3 binary that Vite 8.4 brings in, which Vitest runs on (D40).
+      - dependency-name: vite
+        versions: ['>=8.4.0']
 
   - package-ecosystem: github-actions
     directory: /

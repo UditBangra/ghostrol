@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-11-27. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. The next release must be higher than 0.1.5.
+Last updated 2026-11-30. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. The next release must be higher than 0.1.5.
 
 On 2026-10-31 the owner reset the version to 0.1.0 for the first public release. The earlier internal builds below were also called 0.1.0 and 0.2.0; nothing was published under those numbers. From the first Chrome Web Store upload on, every release needs a higher version than the last.
 
@@ -101,7 +101,7 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [x] 0.1.4: a key bound to a trigger or bumper plus another control presses the trigger or bumper first and the rest after a combo delay, 100 ms by default, set in the Studio under Combo keys (D38). From a Reddit report: one key on LT and Y showed LT + Y in the corner but did nothing in game
 - [x] 0.1.5: tuned presets for UFC 5 (right stick on the arrow keys, modifiers under the left hand, D39) and Genshin Impact (PC keys), asked for in YouTube comments on 2026-11-27
 - [ ] Owner: upload 0.1.5 (which includes 0.1.4) to the Chrome Web Store, then post the reply asking the Reddit player to test again and answer the two YouTube comments
-- [ ] Owner: attach the 0.1.2, 0.1.3 and 0.1.5 zips to GitHub Releases
+- [x] GitHub Release v0.1.5 with the zip (2026-11-30), marked Latest; its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own
 - [ ] Import from ModernKit (user's exported presets)
 - [ ] Publish on Microsoft Edge Add-ons as well
 - [ ] Fuller website (postponed by the owner on 2026-11-19): home, install, per-game pages, privacy, uninstall feedback page; designed by hand, smooth hover, some neon
@@ -117,7 +117,7 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 | `npm run typecheck` | clean |
 | `npm run lint` | clean |
 | `npm test` | 86 passed (0.1.5 adds: UFC 5 and Genshin Impact resolve to their presets, editions included; UFC 5 arrow keys, clinch pairs and Ctrl; Genshin 1 to 5) |
-| `npm run e2e` (Chromium 156, stand-in page at real xbox.com URLs) | All passed again on 2026-11-27 for 0.1.5. 58 passed on 2026-11-25 (0.1.4 adds: Warframe 1 presses LB, then A about 120 ms later; a quick tap still reaches the site as LB + A). The instant Backspace tap check failed once right after the cold start and passed on the re-run |
+| `npm run e2e` (Chromium 156, stand-in page at real xbox.com URLs) | All passed on 2026-11-30 with Lenis 1.3.29, oxlint 1.95, Vitest 5.1.2 and Vite held at 8.3.8 (PRs #9 and #10). All passed again on 2026-11-27 for 0.1.5. 58 passed on 2026-11-25 (0.1.4 adds: Warframe 1 presses LB, then A about 120 ms later; a quick tap still reaches the site as LB + A). The instant Backspace tap check failed once right after the cold start and passed on the re-run |
 | Real xCloud stream | Release build played by the owner on 2026-10-31, no problems |
 
 New end-to-end checks in 0.2.0: full throttle at once and steering easing in, key chips in the corner, unbound keys passing through in controller-only games, Alt+K from inside the page, the panel opening on a tap, picking a preset in it, Esc closing it and holding to peek, exclusive mode hiding all keys and pointer events from the site while W still drives, the preset maker end to end, and no overflow in the Studio at four widths.
@@ -151,6 +151,7 @@ Report anything odd with the game name and what you pressed.
 - **Native detection:** if the site asks for Pointer Lock in a game without native support, we stand by needlessly. Alt+K overrides it per game.
 - **Two xbox.com sites:** since about 2026-11-21 players get either the old site or the rebuilt one on play.xbox.com (RESEARCH, the rebuilt site). Not yet tested signed in on the new site by us. The origin trial behind event-driven input expires 2026-12-08; if Chrome ships the event, the D36 path stays in use. If the site ever polls controllers inside a Web Worker by default, the virtual pad cannot reach it.
 - **Playwright held at 1.64.1:** Smart App Control on the owner's laptop blocks the Chromium build newer Playwright versions use, so it is pinned and Dependabot skips it (D37). Retry now and then.
+- **Vite held at 8.3.8:** for the same reason, Vite 8.4's rolldown 1.3 binary cannot run there, and Vitest needs it, so Vite is pinned and Dependabot skips 8.4 and newer (D40). Retry with Playwright.
 - **Combo delay:** 100 ms is a guess that leaves room for network jitter; it has not been tried in a real game yet. A game that wants the modifier held longer needs the slider raised, and a combo where the order should be different (a face button before a trigger) is not covered.
 - **Overlay font:** xbox.com's content security policy may block the extension font in the overlay, which then falls back to the system font. Harmless.
 - **Remote Play:** it has no game ID, so it starts on the default preset and remembers what the player picks there (D35). One choice covers all Remote Play games. Not yet tested on a real console by us; the first reports came from Reddit players. In November 2026 Xbox moved it to `play.xbox.com/remoteplay/<console>`, and the old `/play/consoles/launch/` link now redirects there; 0.1.2 missed the new address (issue #7). Both are recognized from 0.1.3.
