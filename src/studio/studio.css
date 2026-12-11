@@ -346,6 +346,24 @@ h3 {
   background: linear-gradient(#4a3530, #3c2b27 70%);
   text-decoration: line-through;
 }
+/* The mouse on a stick row. It is not a key to remove: it leads to the Mouse settings. */
+.cap-mouse {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cap-mouse .cap {
+  color: var(--legend-dim);
+}
+.cap-mouse:hover .cap {
+  color: var(--legend);
+}
+/* Outlined for a moment when a stick row leads here. */
+.mouse-panel {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
 .add,
 .listening {
   min-height: 22px;

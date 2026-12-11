@@ -29,6 +29,15 @@ export function scrollToTop(): void {
   else window.scrollTo(0, 0);
 }
 
+/** Glides an element to just below the top of the window, for one taller than the middle. */
+export function scrollToStart(el: HTMLElement, gap = 24): void {
+  if (!lenis) {
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
+  lenis.scrollTo(el, { offset: -gap });
+}
+
 /** Glides an element to the middle of the window. */
 export function scrollToCenter(el: HTMLElement): void {
   if (!lenis) {

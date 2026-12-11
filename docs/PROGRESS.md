@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-11-30. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. The next release must be higher than 0.1.5.
+Last updated 2026-12-11. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. 0.1.6 (the issue #13 editor fix, D41) includes both and is published on the Chrome Web Store (live by 2026-12-11). The next release must be higher than 0.1.6.
 
 On 2026-10-31 the owner reset the version to 0.1.0 for the first public release. The earlier internal builds below were also called 0.1.0 and 0.2.0; nothing was published under those numbers. From the first Chrome Web Store upload on, every release needs a higher version than the last.
 
@@ -100,8 +100,12 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [x] 0.1.3 on the Chrome Web Store (2026-11-23); the reporters of issues #6 and #7 were asked to try it
 - [x] 0.1.4: a key bound to a trigger or bumper plus another control presses the trigger or bumper first and the rest after a combo delay, 100 ms by default, set in the Studio under Combo keys (D38). From a Reddit report: one key on LT and Y showed LT + Y in the corner but did nothing in game
 - [x] 0.1.5: tuned presets for UFC 5 (right stick on the arrow keys, modifiers under the left hand, D39) and Genshin Impact (PC keys), asked for in YouTube comments on 2026-11-27
-- [ ] Owner: upload 0.1.5 (which includes 0.1.4) to the Chrome Web Store, then post the reply asking the Reddit player to test again and answer the two YouTube comments
-- [x] GitHub Release v0.1.5 with the zip (2026-11-30), marked Latest; its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own
+- [ ] Owner: 0.1.6 (which includes 0.1.4 and 0.1.5) is on the Chrome Web Store, so post the reply asking the Reddit player to test again and answer the two YouTube comments
+- [x] 0.1.6, issue #13 (2026-12-10): a player copied the Action adventure layout and its four right stick rows said "Not bound", which read as the mouse coming off the right stick. The mouse never left it. The editor now shows a Mouse key on each stick direction the mouse moves, on built-in presets and copies alike, and clicking it leads to the Mouse settings (D41)
+- [x] 0.1.6 on the Chrome Web Store (live by 2026-12-11)
+- [ ] Owner: reply on issue #13 that 0.1.6 fixes it (draft given in chat)
+- [x] GitHub Release v0.1.6 with the zip (2026-12-11), marked Latest
+- [x] GitHub Release v0.1.5 with the zip (2026-11-30); its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own
 - [ ] Import from ModernKit (user's exported presets)
 - [ ] Publish on Microsoft Edge Add-ons as well
 - [ ] Fuller website (postponed by the owner on 2026-11-19): home, install, per-game pages, privacy, uninstall feedback page; designed by hand, smooth hover, some neon
@@ -116,8 +120,8 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 | --- | --- |
 | `npm run typecheck` | clean |
 | `npm run lint` | clean |
-| `npm test` | 86 passed (0.1.5 adds: UFC 5 and Genshin Impact resolve to their presets, editions included; UFC 5 arrow keys, clinch pairs and Ctrl; Genshin 1 to 5) |
-| `npm run e2e` (Chromium 156, stand-in page at real xbox.com URLs) | All passed on 2026-11-30 with Lenis 1.3.29, oxlint 1.95, Vitest 5.1.2 and Vite held at 8.3.8 (PRs #9 and #10). All passed again on 2026-11-27 for 0.1.5. 58 passed on 2026-11-25 (0.1.4 adds: Warframe 1 presses LB, then A about 120 ms later; a quick tap still reaches the site as LB + A). The instant Backspace tap check failed once right after the cold start and passed on the re-run |
+| `npm test` | 87 passed (the issue #13 fix adds: which stick directions the mouse moves; 0.1.5 adds: UFC 5 and Genshin Impact resolve to their presets, editions included; UFC 5 arrow keys, clinch pairs and Ctrl; Genshin 1 to 5) |
+| `npm run e2e` (Chromium 156, stand-in page at real xbox.com URLs) | All passed on 2026-12-10 with the issue #13 check: the Action layout's right stick rows show Mouse before and after a copy, and clicking it brings the Mouse settings into view. All passed on 2026-11-30 with Lenis 1.3.29, oxlint 1.95, Vitest 5.1.2 and Vite held at 8.3.8 (PRs #9 and #10). All passed again on 2026-11-27 for 0.1.5. 58 passed on 2026-11-25 (0.1.4 adds: Warframe 1 presses LB, then A about 120 ms later; a quick tap still reaches the site as LB + A). The instant Backspace tap check failed once right after the cold start and passed on the re-run |
 | Real xCloud stream | Release build played by the owner on 2026-10-31, no problems |
 
 New end-to-end checks in 0.2.0: full throttle at once and steering easing in, key chips in the corner, unbound keys passing through in controller-only games, Alt+K from inside the page, the panel opening on a tap, picking a preset in it, Esc closing it and holding to peek, exclusive mode hiding all keys and pointer events from the site while W still drives, the preset maker end to end, and no overflow in the Studio at four widths.

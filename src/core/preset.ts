@@ -3,7 +3,7 @@
 // the user's own edits, and imported files), so everything entering the system goes
 // through sanitizePreset.
 
-import { BUTTONS, isTarget, type Button, type Target } from './targets';
+import { BUTTONS, isTarget, type Button, type StickDirection, type Target } from './targets';
 import { isInputCode, isMouseCode, type InputCode } from './inputs';
 
 export type Bindings = Partial<Record<Target, InputCode[]>>;
@@ -231,6 +231,18 @@ export function clonePreset(preset: Preset): Preset {
 export function usesMouse(preset: Preset): boolean {
   if (preset.mouse.target !== 'none') return true;
   return Object.values(preset.bindings).some((codes) => codes?.some(isMouseCode));
+}
+
+/**
+ * The stick directions the mouse moves, which the editor shows on those rows so an
+ * unbound stick does not look disconnected. Wheel mode only steers left and right.
+ */
+export function mouseDirections(mouse: MouseSettings): StickDirection[] {
+  if (mouse.target === 'none') return [];
+  const stick = mouse.target === 'left' ? 'ls' : 'rs';
+  return mouse.mode === 'wheel'
+    ? [`${stick}Left`, `${stick}Right`]
+    : [`${stick}Up`, `${stick}Down`, `${stick}Left`, `${stick}Right`];
 }
 
 /** The file format for sharing a preset. */

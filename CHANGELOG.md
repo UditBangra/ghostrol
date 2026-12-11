@@ -2,6 +2,10 @@
 
 What changed in each release. Every store upload needs a higher version than the last.
 
+## 0.1.6 (10 December 2026)
+
+- The preset editor shows Mouse on the stick the mouse moves. Before, a copy of a layout like Action adventure listed the right stick as "Not bound", which looked like the mouse had come off it. It never had. Click Mouse on those rows to jump to the Mouse settings, where you can move it to the other stick or turn it off. (Issue #13)
+
 ## 0.1.5 (27 November 2026)
 
 - New UFC 5 preset. Strikes stay on I, J, K and L, the modifiers and block move to Q, E, Shift and Space, and the arrow keys are the right stick for head movement and grapple transitions. U and O press the clinch pairs, so Shift with U or O does the takedowns, and Ctrl blocks low and stops takedowns.

@@ -5,6 +5,7 @@ import {
   LIMITS,
   MAX_INPUTS_PER_TARGET,
   MAX_LABEL_LENGTH,
+  mouseDirections,
   toPresetFile,
   type MouseSettings,
   type Preset,
@@ -26,7 +27,7 @@ import { useLayoutMap, usePressedInputs } from '../ui/hooks';
 import { copyForEditing, isBuiltinId, TARGET_GROUPS } from '../ui/library';
 import { CREATED_KEY } from './CreateView';
 import { GamePicker, gameTitle } from './GamePicker';
-import { scrollToCenter } from './scroll';
+import { scrollToCenter, scrollToStart } from './scroll';
 import { navigate } from './Studio';
 import { TryIt } from './TryIt';
 import { useBindingCapture } from './useBindingCapture';
@@ -52,6 +53,29 @@ function LockedNote({ onCopy }: { onCopy: () => void }) {
   );
 }
 const BUTTON_SET = new Set<string>(BUTTONS);
+
+const MOUSE_PANEL_ID = 'mouse-panel';
+
+/** Brings the Mouse panel into view and marks it for a moment, from a row the mouse moves. */
+function showMousePanel(): void {
+  const panel = document.getElementById(MOUSE_PANEL_ID);
+  if (!panel) return;
+  panel.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  // Beside the controls, the side column scrolls on its own. Below them, the page does.
+  const side = panel.closest<HTMLElement>('.side');
+  if (side && side.scrollHeight > side.clientHeight) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top =
+      side.scrollTop + panel.getBoundingClientRect().top - side.getBoundingClientRect().top;
+    side.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
+  } else {
+    scrollToStart(panel);
+  }
+  panel.animate([{ outlineColor: 'var(--honey)' }, { outlineColor: 'transparent' }], {
+    duration: 1600,
+    easing: 'ease-in',
+  });
+}
 
 export function PresetEditor({ preset, state }: { preset: Preset; state: StoredState }) {
   const editable = !isBuiltinId(preset.id);
@@ -93,6 +117,7 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
   );
 
   const isDefault = state.settings.defaultPresetId === preset.id;
+  const mouseMoves = new Set<Target>(mouseDirections(draft.mouse));
 
   return (
     <article class="editor">
@@ -132,10 +157,11 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
             </p>
           )}
           {TARGET_GROUPS.map((group) => {
-            // Read-only presets only list what they use, so the layout is easy to scan.
+            // Read-only presets only list what they use, so the layout is easy to scan. The
+            // mouse counts, so a stick it moves looks the same before and after a copy.
             const targets = editable
               ? group.targets
-              : group.targets.filter((t) => draft.bindings[t]?.length);
+              : group.targets.filter((t) => draft.bindings[t]?.length || mouseMoves.has(t));
             if (!targets.length) return null;
             return (
               <div class="group" key={group.name}>
@@ -146,6 +172,7 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
                     target={target}
                     preset={draft}
                     editable={editable}
+                    mouse={mouseMoves.has(target)}
                     listening={capture.listening === target}
                     highlighted={focus === target}
                     pressed={pressed}
@@ -367,6 +394,8 @@ function BindingRow(props: {
   target: Target;
   preset: Preset;
   editable: boolean;
+  /** The mouse moves this stick direction, on top of any keys. */
+  mouse: boolean;
   listening: boolean;
   highlighted: boolean;
   pressed: ReadonlySet<string>;
@@ -401,6 +430,17 @@ function BindingRow(props: {
         )}
       </div>
       <div class="binding-keys">
+        {props.mouse && (
+          <button
+            type="button"
+            class="cap-mouse"
+            title="Moved by the mouse. Change it in Mouse settings."
+            aria-label="Moved by the mouse. Change it in Mouse settings."
+            onClick={showMousePanel}
+          >
+            <kbd class="cap">Mouse</kbd>
+          </button>
+        )}
         {codes.map((code) =>
           editable ? (
             <button
@@ -415,7 +455,7 @@ function BindingRow(props: {
             <Keycap key={code} code={code} layout={props.layout} down={props.pressed.has(code)} />
           ),
         )}
-        {!codes.length && !props.listening && <span class="faint">Not bound</span>}
+        {!codes.length && !props.mouse && !props.listening && <span class="faint">Not bound</span>}
         {editable &&
           (props.listening ? (
             <button class="listening" onClick={props.onCancel}>
@@ -460,7 +500,7 @@ function MousePanel(props: {
   const set = (patch: Partial<MouseSettings>) => editable && onChange(patch);
   const pct = (v: number) => `${Math.round(v * 100)}%`;
   return (
-    <section class="panel">
+    <section id={MOUSE_PANEL_ID} class="panel mouse-panel">
       <h2>Mouse</h2>
       {!editable && <LockedNote onCopy={props.onCopy} />}
       <Segmented

@@ -633,6 +633,30 @@ try {
       (await maker.locator('.locked-note').first().isVisible()),
   );
 
+  // Issue 13: the stick the mouse moves says so, before and after a copy, instead of
+  // "Not bound", and the mouse on that row leads to the Mouse settings.
+  const builtinShowsMouse = await maker.locator('#row-rsUp .cap-mouse').isVisible();
+  await maker.getByRole('button', { name: 'Make a copy to edit' }).first().click();
+  await maker.waitForURL(/#presets\/user/, { timeout: 4000 }).catch(() => undefined);
+  const stickRow = maker.locator('#row-rsUp');
+  await stickRow.waitFor();
+  const copyShowsMouse =
+    (await stickRow.locator('.cap-mouse').isVisible()) &&
+    !(await stickRow.textContent()).includes('Not bound');
+  await stickRow.scrollIntoViewIfNeeded();
+  await stickRow.locator('.cap-mouse').click();
+  const panelShown = await until(() =>
+    maker.evaluate(() => {
+      const box = document.getElementById('mouse-panel').getBoundingClientRect();
+      return box.top >= 0 && box.top < innerHeight / 2;
+    }),
+  );
+  check(
+    'the stick the mouse moves says Mouse in the editor and leads to the Mouse settings',
+    builtinShowsMouse && copyShowsMouse && panelShown,
+    `built-in ${builtinShowsMouse}, copy ${copyShowsMouse}, panel ${panelShown}`,
+  );
+
   // Settings: the chosen option's highlight sits under it, and a choice that brings in
   // more settings opens them smoothly.
   await maker.goto(`chrome-extension://${extensionId}/studio.html#settings`);

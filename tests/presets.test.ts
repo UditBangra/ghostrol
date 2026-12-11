@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { isInputCode, RESERVED_CODES } from '../src/core/inputs';
 import {
   DEFAULT_ANALOG,
+  DEFAULT_MOUSE,
   fromPresetFile,
   LIMITS,
+  mouseDirections,
   sanitizePreset,
   toPresetFile,
   usesMouse,
@@ -286,6 +288,22 @@ describe('game detection and resolution', () => {
     const clicksOnly = structuredClone(presets.get('layout:fighting')!);
     clicksOnly.bindings.x = ['Mouse0'];
     expect(usesMouse(clicksOnly)).toBe(true);
+  });
+
+  it('knows which stick directions the mouse moves', () => {
+    // Issue 13: the Action layout moves the right stick with the mouse and binds no keys
+    // to it, so the editor has to say the mouse moves it instead of "Not bound".
+    const action = presets.get('layout:action')!;
+    expect(action.bindings.rsUp).toBeUndefined();
+    expect(mouseDirections(action.mouse)).toEqual(['rsUp', 'rsDown', 'rsLeft', 'rsRight']);
+    expect(mouseDirections({ ...DEFAULT_MOUSE, target: 'left' })).toEqual([
+      'lsUp',
+      'lsDown',
+      'lsLeft',
+      'lsRight',
+    ]);
+    expect(mouseDirections({ ...DEFAULT_MOUSE, mode: 'wheel' })).toEqual(['rsLeft', 'rsRight']);
+    expect(mouseDirections({ ...DEFAULT_MOUSE, target: 'none' })).toEqual([]);
   });
 
   it('gives Where Winds Meet a layout that looks around with the mouse', () => {
