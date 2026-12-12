@@ -6,7 +6,9 @@ import {
   fromPresetFile,
   LIMITS,
   mouseDirections,
+  onlyOn,
   sanitizePreset,
+  sharedWith,
   toPresetFile,
   usesMouse,
 } from '../src/core/preset';
@@ -93,6 +95,31 @@ describe('preset files', () => {
     expect(old.analog.comboDelayMs).toBe(DEFAULT_ANALOG.comboDelayMs);
     const wild = sanitizePreset({ id: 'user:w', name: 'W', analog: { comboDelayMs: 5000 } })!;
     expect(wild.analog.comboDelayMs).toBe(LIMITS.comboDelayMs[1]);
+  });
+});
+
+describe('keys on more than one control', () => {
+  it('lists the other controls a key presses, in list order', () => {
+    const bindings = { lsUp: ['KeyW'], ls: ['KeyQ'], lsLeft: ['KeyA', 'KeyQ'], a: ['KeyQ'] };
+    expect(sharedWith(bindings, 'KeyQ', 'lsLeft')).toEqual(['a', 'ls']);
+    expect(sharedWith(bindings, 'KeyW', 'lsUp')).toEqual([]);
+    expect(sharedWith(bindings, 'KeyZ', 'a')).toEqual([]);
+  });
+
+  it('finds what the fighting layout already uses for a QWE and Space setup', () => {
+    const fighting = builtinPresets().get('layout:fighting')!;
+    // W on down still presses up, and Q and E still click the sticks.
+    expect(sharedWith(fighting.bindings, 'KeyW', 'lsDown')).toEqual(['lsUp']);
+    expect(sharedWith(fighting.bindings, 'KeyQ', 'lsLeft')).toEqual(['ls']);
+    expect(sharedWith(fighting.bindings, 'KeyE', 'lsRight')).toEqual(['rs']);
+  });
+
+  it('moves a key to one control and drops controls left with no keys', () => {
+    const bindings = { lsUp: ['KeyW'], lsDown: ['KeyS', 'KeyW'], a: ['KeyW', 'Space'] };
+    const moved = onlyOn(bindings, 'KeyW', 'lsDown');
+    expect(moved).toEqual({ lsDown: ['KeyS', 'KeyW'], a: ['Space'] });
+    // The bindings passed in are not changed.
+    expect(bindings.lsUp).toEqual(['KeyW']);
   });
 });
 

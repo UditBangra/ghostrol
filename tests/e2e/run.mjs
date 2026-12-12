@@ -657,6 +657,49 @@ try {
     `built-in ${builtinShowsMouse}, copy ${copyShowsMouse}, panel ${panelShown}`,
   );
 
+  // A key added to a second control says what else it presses. A player setting up QWE
+  // and Space on a copy of the fighting layout hit this: W stayed on up, so holding it
+  // pressed up and down and did nothing. Moving takes it off; keeping both is a combo.
+  await maker.goto(`chrome-extension://${extensionId}/studio.html#presets/layout%3Afighting`);
+  await maker.getByRole('button', { name: 'Make a copy to edit' }).first().click();
+  await maker.waitForURL(/#presets\/user/, { timeout: 4000 }).catch(() => undefined);
+  const fighter = decodeURIComponent(maker.url().split('#presets/')[1] ?? '');
+  const sharedNote = maker.locator('.reveal.open .shared-note');
+  const bindKey = async (control, code) => {
+    await maker.getByRole('button', { name: `Add a key for ${control}` }).click();
+    await maker.waitForTimeout(100);
+    await maker.keyboard.press(code);
+  };
+  await bindKey('Left stick down', 'KeyW');
+  const warned = await sharedNote
+    .filter({ hasText: 'also presses Left stick up' })
+    .waitFor({ timeout: 2000 })
+    .then(() => true)
+    .catch(() => false);
+  if (shots) {
+    await maker.waitForTimeout(500);
+    await maker.locator('#row-lsDown').scrollIntoViewIfNeeded();
+    await maker.screenshot({ path: join(shotDir, 'studio-shared-key.png') });
+  }
+  await sharedNote.getByRole('button', { name: 'Move it here' }).click();
+  const moved = await until(async () => {
+    const b = (await savedPreset(fighter))?.bindings ?? {};
+    return !b.lsUp?.includes('KeyW') && b.lsDown?.includes('KeyW');
+  });
+  const closedAfterMove = await until(async () => (await sharedNote.count()) === 0);
+  await bindKey('Left stick left', 'KeyQ');
+  await sharedNote.filter({ hasText: 'also presses Left stick click' }).waitFor({ timeout: 2000 });
+  await sharedNote.getByRole('button', { name: 'Keep both' }).click();
+  const keptBoth = await until(async () => {
+    const b = (await savedPreset(fighter))?.bindings ?? {};
+    return b.ls?.includes('KeyQ') && b.lsLeft?.includes('KeyQ');
+  });
+  check(
+    'a key already on another control says so, and moves or stays on both',
+    warned && moved && closedAfterMove && keptBoth,
+    `warned ${warned}, moved ${moved}, closed ${closedAfterMove}, kept ${keptBoth}`,
+  );
+
   // Settings: the chosen option's highlight sits under it, and a choice that brings in
   // more settings opens them smoothly.
   await maker.goto(`chrome-extension://${extensionId}/studio.html#settings`);

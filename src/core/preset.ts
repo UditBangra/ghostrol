@@ -3,7 +3,14 @@
 // the user's own edits, and imported files), so everything entering the system goes
 // through sanitizePreset.
 
-import { BUTTONS, isTarget, type Button, type StickDirection, type Target } from './targets';
+import {
+  BUTTONS,
+  isTarget,
+  TARGETS,
+  type Button,
+  type StickDirection,
+  type Target,
+} from './targets';
 import { isInputCode, isMouseCode, type InputCode } from './inputs';
 
 export type Bindings = Partial<Record<Target, InputCode[]>>;
@@ -177,6 +184,25 @@ export function sanitizeBindings(raw: unknown): Bindings {
     if (!isTarget(target) || !Array.isArray(codes)) continue;
     const clean = [...new Set(codes.filter(isInputCode))].slice(0, MAX_INPUTS_PER_TARGET);
     if (clean.length) out[target] = clean;
+  }
+  return out;
+}
+
+/**
+ * The other controls an input is bound to, in list order. One input on several controls
+ * presses them together, which combo keys rely on, but is a mistake when a player only
+ * meant to move a key.
+ */
+export function sharedWith(bindings: Bindings, code: InputCode, target: Target): Target[] {
+  return TARGETS.filter((t) => t !== target && bindings[t]?.includes(code));
+}
+
+/** Bindings with the input left only on the given control and taken off every other. */
+export function onlyOn(bindings: Bindings, code: InputCode, target: Target): Bindings {
+  const out: Bindings = {};
+  for (const [t, codes] of Object.entries(bindings) as [Target, InputCode[]][]) {
+    const kept = t === target ? [...codes] : codes.filter((c) => c !== code);
+    if (kept.length) out[t] = kept;
   }
   return out;
 }

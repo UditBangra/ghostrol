@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { inputLabel, type InputCode } from '../core/inputs';
 import {
@@ -6,6 +7,8 @@ import {
   MAX_INPUTS_PER_TARGET,
   MAX_LABEL_LENGTH,
   mouseDirections,
+  onlyOn,
+  sharedWith,
   toPresetFile,
   type MouseSettings,
   type Preset,
@@ -54,6 +57,19 @@ function LockedNote({ onCopy }: { onCopy: () => void }) {
 }
 const BUTTON_SET = new Set<string>(BUTTONS);
 
+/** A key the player just added that other controls also use. */
+interface SharedKey {
+  target: Target;
+  code: InputCode;
+  /** The other controls when the key was added, so the note keeps its text while closing. */
+  others: Target[];
+  open: boolean;
+  /** Tells notes apart, so each new one opens from closed. */
+  serial: number;
+}
+
+const NAME_LIST = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+
 const MOUSE_PANEL_ID = 'mouse-panel';
 
 /** Brings the Mouse panel into view and marks it for a moment, from a row the mouse moves. */
@@ -85,11 +101,14 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
   const [savedAt, setSavedAt] = useState(0);
   const [focus, setFocus] = useState<Target | null>(null);
   const [guide, setGuide] = useState(() => sessionStorage.getItem(CREATED_KEY) === preset.id);
+  const [shared, setShared] = useState<SharedKey | null>(null);
   const timer = useRef(0);
+  const serial = useRef(0);
 
   useEffect(() => {
     clearTimeout(timer.current);
     setDraft(preset);
+    setShared(null);
   }, [preset.id]);
 
   const update = useCallback(
@@ -108,16 +127,35 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
     [editable],
   );
 
-  const capture = useBindingCapture((target, code) =>
+  const capture = useBindingCapture((target, code) => {
+    if (draft.bindings[target]?.includes(code)) return;
     update((d) => {
-      const list = d.bindings[target] ?? [];
-      if (!list.includes(code))
-        d.bindings[target] = [...list, code].slice(0, MAX_INPUTS_PER_TARGET);
-    }),
-  );
+      d.bindings[target] = [...(d.bindings[target] ?? []), code].slice(0, MAX_INPUTS_PER_TARGET);
+    });
+    // A key keeps its other controls, which combo keys need, so say so and offer a move.
+    const others = sharedWith(draft.bindings, code, target);
+    setShared(
+      others.length ? { target, code, others, open: true, serial: ++serial.current } : null,
+    );
+  });
 
   const isDefault = state.settings.defaultPresetId === preset.id;
   const mouseMoves = new Set<Target>(mouseDirections(draft.mouse));
+
+  // The note closes by itself once the key is off this row or off every other one.
+  const sharedNow = shared ? sharedWith(draft.bindings, shared.code, shared.target) : [];
+  const sharedOpen =
+    !!shared?.open &&
+    sharedNow.length > 0 &&
+    !!draft.bindings[shared.target]?.includes(shared.code);
+  const closeShared = () => {
+    setShared((s) => s && { ...s, open: false });
+    // The buttons go inert as the note closes, so give focus back to the row.
+    const row = shared && document.getElementById(`row-${shared.target}`);
+    const back =
+      row?.querySelector<HTMLElement>('.add') ?? row?.querySelector<HTMLElement>('input');
+    back?.focus({ preventScroll: true });
+  };
 
   return (
     <article class="editor">
@@ -167,40 +205,61 @@ export function PresetEditor({ preset, state }: { preset: Preset; state: StoredS
               <div class="group" key={group.name}>
                 <h3>{group.name}</h3>
                 {targets.map((target) => (
-                  <BindingRow
-                    key={target}
-                    target={target}
-                    preset={draft}
-                    editable={editable}
-                    mouse={mouseMoves.has(target)}
-                    listening={capture.listening === target}
-                    highlighted={focus === target}
-                    pressed={pressed}
-                    layout={layout}
-                    onListen={() => capture.listen(target)}
-                    onCancel={capture.cancel}
-                    onRemove={(code) =>
-                      update((d) => {
-                        const left = (d.bindings[target] ?? []).filter((c) => c !== code);
-                        if (left.length) d.bindings[target] = left;
-                        else delete d.bindings[target];
-                      })
-                    }
-                    onLabel={(label) =>
-                      update((d) => {
-                        if (label.trim()) d.labels[target] = label.slice(0, MAX_LABEL_LENGTH);
-                        else delete d.labels[target];
-                      })
-                    }
-                    onToggle={(on) =>
-                      update((d) => {
-                        const set = new Set(d.toggles);
-                        if (on) set.add(target as Button);
-                        else set.delete(target as Button);
-                        d.toggles = [...set];
-                      })
-                    }
-                  />
+                  <Fragment key={target}>
+                    <BindingRow
+                      target={target}
+                      preset={draft}
+                      editable={editable}
+                      mouse={mouseMoves.has(target)}
+                      listening={capture.listening === target}
+                      highlighted={focus === target}
+                      pressed={pressed}
+                      layout={layout}
+                      onListen={() => {
+                        setShared((s) => s && { ...s, open: false });
+                        capture.listen(target);
+                      }}
+                      onCancel={capture.cancel}
+                      onRemove={(code) =>
+                        update((d) => {
+                          const left = (d.bindings[target] ?? []).filter((c) => c !== code);
+                          if (left.length) d.bindings[target] = left;
+                          else delete d.bindings[target];
+                        })
+                      }
+                      onLabel={(label) =>
+                        update((d) => {
+                          if (label.trim()) d.labels[target] = label.slice(0, MAX_LABEL_LENGTH);
+                          else delete d.labels[target];
+                        })
+                      }
+                      onToggle={(on) =>
+                        update((d) => {
+                          const set = new Set(d.toggles);
+                          if (on) set.add(target as Button);
+                          else set.delete(target as Button);
+                          d.toggles = [...set];
+                        })
+                      }
+                    />
+                    {shared?.target === target && (
+                      <SharedKeyNote
+                        key={shared.serial}
+                        open={sharedOpen}
+                        code={shared.code}
+                        others={sharedOpen ? sharedNow : shared.others}
+                        layout={layout}
+                        onMove={() => {
+                          const { code } = shared;
+                          update((d) => {
+                            d.bindings = onlyOn(d.bindings, code, target);
+                          });
+                          closeShared();
+                        }}
+                        onKeep={closeShared}
+                      />
+                    )}
+                  </Fragment>
                 ))}
               </div>
             );
@@ -486,6 +545,52 @@ function BindingRow(props: {
         <span class="toggle-cell">{toggled && <span class="faint">Toggle</span>}</span>
       )}
     </div>
+  );
+}
+
+/** Under a row: the key just added there also presses other controls. Move it or keep both. */
+function SharedKeyNote(props: {
+  open: boolean;
+  code: InputCode;
+  others: Target[];
+  layout: ReturnType<typeof useLayoutMap>;
+  onMove: () => void;
+  onKeep: () => void;
+}) {
+  // Mounted closed and opened two frames later, so it slides open like other reveals. The
+  // text arrives with the opening, which is when screen readers announce it.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setReady(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, []);
+  const names = NAME_LIST.format(props.others.map((t) => TARGET_NAMES[t]));
+  return (
+    <Reveal open={props.open && ready}>
+      <div class="shared-note" role="status">
+        {ready && (
+          <>
+            <p>
+              <Keycap code={props.code} layout={props.layout} small /> also presses {names}.
+            </p>
+            <div class="shared-actions">
+              <button type="button" class="btn small" onClick={props.onMove}>
+                Move it here
+              </button>
+              <button type="button" class="btn small quiet" onClick={props.onKeep}>
+                {props.others.length > 1 ? 'Keep all' : 'Keep both'}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </Reveal>
   );
 }
 

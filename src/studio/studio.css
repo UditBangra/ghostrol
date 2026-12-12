@@ -404,6 +404,33 @@ h3 {
 .binding > .glyph {
   justify-self: start;
 }
+/* Under a row: the key just added there also presses other controls. Lines up with the
+   label column, past the glyph. */
+.shared-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 8px 8px 76px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 8px;
+  background: var(--well);
+  font-size: var(--text-sm);
+  color: var(--legend-dim);
+}
+.shared-note p {
+  margin: 0;
+}
+.shared-note .cap {
+  margin-right: 2px;
+  vertical-align: baseline;
+}
+.shared-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
 /* Narrow list: keys move under the label instead of being squeezed. */
 @container (max-width: 560px) {
   .binding {
