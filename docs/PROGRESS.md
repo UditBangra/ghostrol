@@ -106,7 +106,8 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [ ] Owner: reply on issue #13 that 0.1.6 fixes it (draft given in chat)
 - [x] 0.1.7 (2026-12-12): a key added to a second control opens a note under that row saying what else it presses, with Move it here and Keep both (D42). From a YouTube viewer setting up Q, W, E and Space on the fighting layout, where W stayed on up and cancelled out
 - [ ] Owner: upload `release/ghostrol-0.1.7.zip` to the Chrome Web Store
-- [x] GitHub Release v0.1.6 with the zip (2026-12-11), marked Latest
+- [x] GitHub Release v0.1.7 with the zip (2026-12-12), marked Latest, tag on ef01230 after CI passed
+- [x] GitHub Release v0.1.6 with the zip (2026-12-11)
 - [x] GitHub Release v0.1.5 with the zip (2026-11-30); its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own
 - [ ] Import from ModernKit (user's exported presets)
 - [ ] Publish on Microsoft Edge Add-ons as well
