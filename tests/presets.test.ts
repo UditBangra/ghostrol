@@ -290,6 +290,41 @@ describe('game detection and resolution', () => {
     expect(car.name).toBe('GTA 6 (driving)');
   });
 
+  it('drives GTA 5 and GTA 4 and rides in Bully with W and S only in their vehicle presets', () => {
+    for (const [foot, ride, gas, brake] of [
+      ['game:gta-5', 'game:gta-5:driving', 'rt', 'lt'],
+      ['game:gta-4', 'game:gta-4:driving', 'rt', 'lt'],
+      ['game:bully', 'game:bully:riding', 'a', 'x'],
+    ] as const) {
+      const walk = presets.get(foot)!;
+      const car = presets.get(ride)!;
+      expect(walk.bindings.lsUp, foot).toEqual(['KeyW']);
+      expect(car.bindings[gas], ride).toContain('KeyW');
+      expect(car.bindings[brake], ride).toContain('KeyS');
+      expect(car.bindings.lsLeft, ride).toEqual(['KeyA']);
+      expect(car.bindings.lsRight, ride).toEqual(['KeyD']);
+    }
+  });
+
+  it('keeps the PC keys for the classic Rockstar games', () => {
+    const gta5 = presets.get('game:gta-5')!;
+    expect(gta5.bindings.rb).toEqual(['KeyQ']);
+    expect(gta5.bindings.lb).toEqual(['Tab']);
+    // Caps Lock presses both stick clicks, the special ability.
+    expect(gta5.bindings.ls).toContain('CapsLock');
+    expect(gta5.bindings.rs).toContain('CapsLock');
+    const bully = presets.get('game:bully')!;
+    expect(bully.bindings.x).toEqual(['ShiftLeft']);
+    expect(bully.bindings.a).toContain('AltLeft');
+    const rdr = presets.get('game:red-dead-redemption')!;
+    expect(rdr.bindings.rs).toContain('Mouse1');
+    expect(rdr.bindings.dpadUp).toContain('KeyH');
+    // Escape frees the mouse, so every one pauses on P.
+    for (const id of ['game:gta-5', 'game:gta-4', 'game:bully', 'game:red-dead-redemption']) {
+      expect(presets.get(id)!.bindings.menu, id).toContain('KeyP');
+    }
+  });
+
   it('maps genres to layouts', () => {
     expect(archetypeForGenres(['Action & adventure', 'Shooter'])).toBe('shooter');
     expect(archetypeForGenres(['Racing & flying', 'Sports'])).toBe('racing');

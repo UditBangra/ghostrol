@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-12. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. 0.1.6 (the issue #13 editor fix, D41) includes both and is published on the Chrome Web Store (live by 2026-12-11). 0.1.7 (the editor says when a key is already on another control, D42) is built as `release/ghostrol-0.1.7.zip` for the owner to upload. The next release must be higher than 0.1.7.
+Last updated 2026-12-18. Version 0.1.0 is published on the Chrome Web Store (submitted 2026-11-16, public by 2026-11-19): https://chromewebstore.google.com/detail/enbejgjcnknlmempckoelehnhkagmngj. Version 0.1.1 (correct rating link, uninstall page) is published too (2026-11-20), and the listing has the promo video https://www.youtube.com/watch?v=GDyVCLB7WDg. Store images are in `store/`, made by `npm run shots` then `node scripts/store-images.mjs`. Versions 0.1.2 (2026-11-21) and 0.1.3 (2026-11-23) followed. 0.1.4 (combo keys, D38) was never uploaded; 0.1.5 (UFC 5 and Genshin Impact presets, D39) includes it. 0.1.6 (the issue #13 editor fix, D41) includes both and is published on the Chrome Web Store (live by 2026-12-11). 0.1.7 (the editor says when a key is already on another control, D42) was built for upload. 0.1.8 (GTA 5, GTA 4, Bully and Red Dead Redemption presets for Remote Play, D43) includes it and is built as `release/ghostrol-0.1.8.zip` for the owner to upload. The next release must be higher than 0.1.8.
 
 On 2026-10-31 the owner reset the version to 0.1.0 for the first public release. The earlier internal builds below were also called 0.1.0 and 0.2.0; nothing was published under those numbers. From the first Chrome Web Store upload on, every release needs a higher version than the last.
 
@@ -33,7 +33,7 @@ On 2026-10-31 the owner reset the version to 0.1.0 for the first public release.
 
 - [x] Catalog generator: 3,658 games, genres, popularity, native mouse flags
 - [x] 11 genre layouts
-- [x] 15 tuned presets with action labels and sources
+- [x] 26 tuned presets (22 games, four with a driving or riding preset) with action labels and sources
 - [ ] More tuned presets (see "Waiting for verification" in `PRESETS.md`)
 
 ### M4. Interface: done
@@ -105,7 +105,9 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [x] 0.1.6 on the Chrome Web Store (live by 2026-12-11)
 - [ ] Owner: reply on issue #13 that 0.1.6 fixes it (draft given in chat)
 - [x] 0.1.7 (2026-12-12): a key added to a second control opens a note under that row saying what else it presses, with Move it here and Keep both (D42). From a YouTube viewer setting up Q, W, E and Space on the fighting layout, where W stayed on up and cancelled out
-- [ ] Owner: upload `release/ghostrol-0.1.7.zip` to the Chrome Web Store
+- [ ] Owner: upload `release/ghostrol-0.1.7.zip` to the Chrome Web Store (superseded by 0.1.8, which includes it)
+- [x] 0.1.8 (2026-12-18): tuned presets for GTA 5, GTA 4, Bully and Red Dead Redemption for Remote Play, with driving presets for GTA 5 and GTA 4 and a riding preset for Bully (D43). Asked for in a YouTube comment on 2026-12-16; GTA 5 added at the owner's request
+- [ ] Owner: upload `release/ghostrol-0.1.8.zip` to the Chrome Web Store, then answer the YouTube comment
 - [x] GitHub Release v0.1.7 with the zip (2026-12-12), marked Latest, tag on ef01230 after CI passed
 - [x] GitHub Release v0.1.6 with the zip (2026-12-11)
 - [x] GitHub Release v0.1.5 with the zip (2026-11-30); its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own

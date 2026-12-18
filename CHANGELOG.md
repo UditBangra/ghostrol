@@ -2,6 +2,12 @@
 
 What changed in each release. Every store upload needs a higher version than the last.
 
+## 0.1.8 (18 December 2026)
+
+- New presets for GTA 5, GTA 4, Bully and Red Dead Redemption, for playing them through Remote Play from your Xbox. Each uses that game's own PC keys, so if you played it on PC your hands already know it. Pick one once in the popup or the in-game panel and Remote Play remembers it.
+- GTA 5 and GTA 4 each have a driving preset with W and S on the gas and brake, and Bully has a riding preset for bikes and go-karts. Switch between them with Alt+Period.
+- P pauses in all four games, since Esc frees the mouse. Red Dead Redemption puts Dead Eye on middle click and Q stops your horse.
+
 ## 0.1.7 (12 December 2026)
 
 - The preset editor tells you when a key you add is already used by another control, for example "W also presses Left stick up". Pick Move it here to take it off the other control, or Keep both to press both with one key, like a combo. Before, the key stayed on both without a word: put W on Left stick down in a copy of the Fighting layout and holding it pressed up and down, so you did not move.
