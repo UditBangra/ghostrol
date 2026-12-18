@@ -108,7 +108,8 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [ ] Owner: upload `release/ghostrol-0.1.7.zip` to the Chrome Web Store (superseded by 0.1.8, which includes it)
 - [x] 0.1.8 (2026-12-18): tuned presets for GTA 5, GTA 4, Bully and Red Dead Redemption for Remote Play, with driving presets for GTA 5 and GTA 4 and a riding preset for Bully (D43). Asked for in a YouTube comment on 2026-12-16; GTA 5 added at the owner's request
 - [ ] Owner: upload `release/ghostrol-0.1.8.zip` to the Chrome Web Store, then answer the YouTube comment
-- [x] GitHub Release v0.1.7 with the zip (2026-12-12), marked Latest, tag on ef01230 after CI passed
+- [x] GitHub Release v0.1.8 with the zip (2026-12-18), marked Latest, tag on b239f08 after CI passed
+- [x] GitHub Release v0.1.7 with the zip (2026-12-12), tag on ef01230 after CI passed
 - [x] GitHub Release v0.1.6 with the zip (2026-12-11)
 - [x] GitHub Release v0.1.5 with the zip (2026-11-30); its notes cover everything since 0.1.2. v0.1.2 has its zip too. 0.1.3 has no release of its own
 - [ ] Import from ModernKit (user's exported presets)
