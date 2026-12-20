@@ -76,6 +76,7 @@ Handlers only record events. `sample(now)` computes the controller state when th
 1. `parseGameUrl` finds the 12-character store product ID next to a route word (`launch`, `stream`, `games`, `game-hub`, `products`) and the slug, in either order. Remote Play URLs (`remoteplay/<console>`, and the older `consoles/launch/<console>`) are recognized separately; they have no game ID, so `describeGame` returns a Remote Play stand-in that remembers the player's pick (D35).
 2. `describeGame` looks the ID up in the catalog (title, genres, popularity rank, native mouse support). Unknown IDs fall back to the slug, matched by normalized title. `archetypeForGenres` picks the genre layout; Fighting listed after Action & adventure or Role playing does not count (D24).
 3. `resolvePreset` picks, in order: the user's choice for this game, a tuned preset for its title, the genre layout, then the default.
+4. `candidatePresets` orders the choices for the popup, the in-game panel and the next preset shortcut. For Remote Play it lists the pick, that game's other presets, the presets used there lately (`remotePicks`), then every preset (D44). The popup and the Studio split that list into groups with `remoteChoiceGroups`.
 
 Titles are normalized (`core/titles.ts`) so every edition of a game shares one key for per-game choices and tuned presets.
 
@@ -88,6 +89,7 @@ Titles are normalized (`core/titles.ts`) so every edition of a game shares one k
 | sync | `nativePrefs` | game key to `native` or `emulate` |
 | sync, local fallback | `preset:<id>` | one user preset per key, under the 8 KB item limit |
 | local | `recent`, `stats` | recent games, session count, review prompt state |
+| local | `remotePicks` | the last six presets used for Remote Play, newest first (D44) |
 
 All reads go through `sanitize*`, so stored data from any version or an imported file cannot break the extension. Backups export and import everything in one file.
 

@@ -21,6 +21,7 @@ async function context(): Promise<{ state: StoredState; ctx: ResolveContext }> {
       assignments: state.assignments,
       defaultPresetId: state.settings.defaultPresetId,
       autoDetect: state.settings.autoDetect,
+      remotePicks: state.remotePicks,
     },
   };
 }

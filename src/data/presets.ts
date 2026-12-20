@@ -8,10 +8,12 @@ import { GAMES, gamePreset } from './games';
 
 let builtins: Map<string, Preset> | undefined;
 let tunedByTitle: Map<string, string[]> | undefined;
+let consoleIds: string[] | undefined;
 
 function build(): void {
   builtins = new Map();
   tunedByTitle = new Map();
+  consoleIds = [];
   for (const id of ARCHETYPE_IDS) {
     const preset = archetypePreset(id);
     builtins.set(preset.id, preset);
@@ -19,6 +21,7 @@ function build(): void {
   for (const spec of GAMES) {
     const preset = gamePreset(spec);
     builtins.set(preset.id, preset);
+    if (spec.consoleOnly) consoleIds.push(preset.id);
     for (const title of spec.titles) {
       const key = normalizeTitle(title);
       const list = tunedByTitle.get(key) ?? [];
@@ -31,6 +34,12 @@ function build(): void {
 export function builtinPresets(): ReadonlyMap<string, Preset> {
   if (!builtins) build();
   return builtins!;
+}
+
+/** Presets for games that are not on Xbox Cloud Gaming, played through Remote Play. */
+export function consoleOnlyPresetIds(): readonly string[] {
+  if (!consoleIds) build();
+  return consoleIds!;
 }
 
 export function isBuiltinId(id: string): boolean {

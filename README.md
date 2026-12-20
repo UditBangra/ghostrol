@@ -1,6 +1,6 @@
 # Ghostrol: keyboard and mouse for Xbox Cloud Gaming
 
-Play any Xbox Cloud Gaming (xCloud) game with a keyboard and mouse in Chrome or Edge. Ghostrol is a free, open-source browser extension that turns your keys and mouse into a virtual Xbox controller. It recognizes the game you launch and loads keys made for it.
+Play any Xbox Cloud Gaming (xCloud) game with a keyboard and mouse in Chrome or Edge. Ghostrol is a free, open-source browser extension that turns your keys and mouse into a virtual Xbox controller. It recognizes the game you launch and loads keys made for it. It also works with Xbox Remote Play, so you can play the games on your own console, GTA 6 included.
 
 [![Watch the 36 second intro on YouTube](https://ghostrol.com/img/intro-poster.jpg)](https://www.youtube.com/watch?v=GDyVCLB7WDg)
 
@@ -10,6 +10,7 @@ Play any Xbox Cloud Gaming (xCloud) game with a keyboard and mouse in Chrome or 
 
 - **Works with every cloud game.** The game sees a normal Xbox controller, so it does not need its own mouse support.
 - **Knows the game you're playing.** It reads the game from the page and picks a preset automatically: a layout tuned for that game, or one for its genre. All 3,658 games in the Xbox Cloud Gaming catalog are covered.
+- **Your own Xbox, too.** Remote Play at [play.xbox.com/remoteplay](https://play.xbox.com/remoteplay) works the same way, including games that are not in the cloud. GTA 6, GTA 5, Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6 have presets made for them. Remote Play does not say which game is running, so you pick the preset once and the ones you use stay at the top. The Studio's Remote Play page walks through setup.
 - **Keys that feel analog.** Steering eases in instead of slamming to full lock, throttle answers at once, and a precision key gives half-strength sticks for sneaking, aiming and lockpicking.
 - **Your keys over the game.** Hold Alt+C to see every key next to its controller button, even in full screen. Tap it to keep the panel open and switch presets or mouse speed without leaving the game.
 - **See what you press.** An optional corner display shows each key and the button it pressed, or the sticks and triggers.
@@ -47,6 +48,8 @@ The toolbar button shows the keys for the game you're in. The **Studio** (right-
 **Will I get banned?** Xbox sees an ordinary controller, and the xCloud team has said they do not ban people for using third-party clients or extensions. Individual games may treat mouse aim in online matches as unfair, the same as hardware adapters, so use it with care in competitive shooters.
 
 **Does it add input lag?** No. The controller state is computed at the moment the site reads it, with no timers or queues in between.
+
+**How do I set up Remote Play?** On your Xbox, open Settings, Devices & connections, Remote features, and select Enable remote features. Set the power option to Sleep. Then open [play.xbox.com/remoteplay](https://play.xbox.com/remoteplay) in Chrome and pick your console. Ghostrol turns on when the stream starts; press Alt+C to pick the preset for your game.
 
 **Does it work on a Chromebook?** Yes. It needs Chrome or Edge on a desktop or laptop. Phones and tablets cannot capture the mouse.
 

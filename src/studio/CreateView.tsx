@@ -8,7 +8,7 @@ import { genrePresetId } from '../core/resolve';
 import { ARCHETYPE_IDS, archetypeName } from '../data/archetypes';
 import { archetypeForGenres } from '../data/catalog';
 import { tunedPresetIds } from '../data/presets';
-import { savePreset, setAssignment, type StoredState } from '../shared/storage';
+import { pickPreset, savePreset, type StoredState } from '../shared/storage';
 import { Keycap } from '../ui/components';
 import { useLayoutMap } from '../ui/hooks';
 import { copyForEditing, presetMap } from '../ui/library';
@@ -68,7 +68,7 @@ export function CreateView({ state }: { state: StoredState }) {
       delete fresh.basedOn;
     }
     await savePreset(fresh);
-    for (const game of games) await setAssignment(game.key, fresh.id);
+    for (const game of games) await pickPreset(game.key, fresh.id);
     sessionStorage.setItem(CREATED_KEY, fresh.id);
     navigate(`presets/${encodeURIComponent(fresh.id)}`);
   };

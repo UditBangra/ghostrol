@@ -14,14 +14,18 @@ import {
 } from '../src/core/preset';
 import {
   candidatePresets,
+  MAX_REMOTE_PICKS,
   REMOTE_PLAY_KEY,
   resolvePreset,
+  sanitizeRemotePicks,
+  withRemotePick,
   type GameInfo,
 } from '../src/core/resolve';
 import { normalizeTitle } from '../src/core/titles';
 import { ARCHETYPE_IDS } from '../src/data/archetypes';
 import { allGames, archetypeForGenres, gameById } from '../src/data/catalog';
 import { GAMES } from '../src/data/games';
+import { consoleOnlyPresetIds } from '../src/data/presets';
 import { builtinPresets, describeGame } from '../src/data/library';
 
 describe('built-in presets', () => {
@@ -263,6 +267,51 @@ describe('game detection and resolution', () => {
       expect(ids.indexOf(gta)).toBeLessThan(ids.indexOf('layout:shooter'));
     });
 
+    it('lists the presets used there lately after the picked one', () => {
+      const ids = candidatePresets(
+        remote,
+        {
+          ...ctx,
+          assignments: { [REMOTE_PLAY_KEY]: gta },
+          remotePicks: ['game:elden-ring', gta, 'game:tekken-8'],
+        },
+        [],
+      ).map((p) => p.id);
+      expect(ids.slice(0, 4)).toEqual([gta, driving, 'game:elden-ring', 'game:tekken-8']);
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it('keeps recent picks out of cloud games', () => {
+      const game = describeGame({ kind: 'stream', productId: '9N431PX143P8' })!;
+      const ids = candidatePresets(game, { ...ctx, remotePicks: ['game:tekken-8'] }, []).map(
+        (p) => p.id,
+      );
+      expect(ids).not.toContain('game:tekken-8');
+    });
+
+    it('stores recent picks newest first, once each, and only a few', () => {
+      expect(sanitizeRemotePicks(['a', 'a', 3, '', 'b', 'x'.repeat(81), null])).toEqual(['a', 'b']);
+      expect(sanitizeRemotePicks('nope')).toEqual([]);
+      expect(withRemotePick(['a', 'b', 'c'], 'c')).toEqual(['c', 'a', 'b']);
+      const many = Array.from({ length: 10 }, (_, i) => `p${i}`);
+      expect(withRemotePick(many, 'new')).toHaveLength(MAX_REMOTE_PICKS);
+      expect(withRemotePick(many, 'new')[0]).toBe('new');
+    });
+
+    it('lists the console games with GTA 6 first', () => {
+      const ids = consoleOnlyPresetIds();
+      expect(ids.slice(0, 2)).toEqual([gta, driving]);
+      for (const id of [
+        'game:red-dead-redemption-2',
+        'game:elden-ring',
+        'game:ea-sports-fc',
+        'game:tekken-8',
+        'game:street-fighter-6',
+      ]) {
+        expect(ids, id).toContain(id);
+      }
+    });
+
     it('keeps the picked game preset next to its other variants', () => {
       for (const [picked, next] of [
         [driving, gta],
@@ -323,6 +372,30 @@ describe('game detection and resolution', () => {
     for (const id of ['game:gta-5', 'game:gta-4', 'game:bully', 'game:red-dead-redemption']) {
       expect(presets.get(id)!.bindings.menu, id).toContain('KeyP');
     }
+  });
+
+  it('uses the PC keys for the newer console games', () => {
+    const rdr2 = presets.get('game:red-dead-redemption-2')!;
+    expect(rdr2.bindings.rt).toEqual(['Mouse0']);
+    expect(rdr2.bindings.y).toContain('KeyE');
+    expect(rdr2.bindings.ls).toContain('CapsLock');
+    expect(rdr2.bindings.rs).toContain('CapsLock');
+    expect(rdr2.bindings.menu).toContain('KeyP');
+    const elden = presets.get('game:elden-ring')!;
+    expect(elden.bindings.rb).toEqual(['Mouse0']);
+    expect(elden.bindings.lb).toEqual(['Mouse2']);
+    expect(elden.bindings.a).toContain('Space');
+    expect(elden.bindings.b).toContain('ShiftLeft');
+    // Fighters use the arcade 1 2 / 3 4 order on U I / J K.
+    for (const id of ['game:tekken-8', 'game:street-fighter-6']) {
+      const p = presets.get(id)!;
+      expect(p.bindings.x, id).toEqual(['KeyU']);
+      expect(p.bindings.y, id).toEqual(['KeyI']);
+      expect(p.bindings.a, id).toEqual(['KeyJ']);
+      expect(p.bindings.b, id).toContain('KeyK');
+    }
+    expect(presets.get('game:street-fighter-6')!.bindings.lt).toEqual(['KeyH']);
+    expect(presets.get('game:ea-sports-fc')!.archetype).toBe('sports');
   });
 
   it('maps genres to layouts', () => {

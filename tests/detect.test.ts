@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPlaying, parseGameUrl, slugToTitle } from '../src/core/detect';
+import { isPlaying, isRemotePlayList, parseGameUrl, slugToTitle } from '../src/core/detect';
 import { normalizeTitle } from '../src/core/titles';
 
 describe('parseGameUrl', () => {
@@ -63,6 +63,16 @@ describe('parseGameUrl', () => {
   it('does not treat the Remote Play console list as playing', () => {
     expect(parseGameUrl('https://play.xbox.com/remoteplay')).toBeNull();
     expect(parseGameUrl('https://www.xbox.com/en-US/remoteplay')).toBeNull();
+  });
+
+  it('knows the Remote Play console list, where a session is picked', () => {
+    expect(isRemotePlayList('https://play.xbox.com/remoteplay')).toBe(true);
+    expect(isRemotePlayList('https://play.xbox.com/en-US/remoteplay/')).toBe(true);
+    expect(isRemotePlayList('https://www.xbox.com/en-US/play/consoles')).toBe(true);
+    expect(isRemotePlayList('https://play.xbox.com/remoteplay/F4001ABCDEF12345')).toBe(false);
+    expect(isRemotePlayList('https://www.xbox.com/en-US/play')).toBe(false);
+    expect(isRemotePlayList('https://example.com/remoteplay')).toBe(false);
+    expect(isRemotePlayList('not a url')).toBe(false);
   });
 
   it('ignores other pages and sites', () => {

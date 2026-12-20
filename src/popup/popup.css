@@ -82,6 +82,22 @@ main {
   margin-top: 12px;
 }
 
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.title-actions .btn {
+  margin-top: 0;
+}
+
+.pick-hint {
+  margin: 8px 0 0;
+  font-size: var(--text-xs);
+}
+
 .label {
   display: flex;
   justify-content: space-between;

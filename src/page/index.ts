@@ -113,6 +113,8 @@ function announce(next: PageConfig, previous: PageConfig | null): void {
     overlay.say(
       key ? `${name} is paused. Press **${key}** to turn it back on.` : `${name} is paused.`,
     );
+  } else if ((modeChanged || presetChanged) && next.mode === 'emulate' && next.game?.remote) {
+    overlay.say(remoteAnnouncement(next));
   } else if ((modeChanged || presetChanged) && next.mode === 'emulate') {
     const game = next.game?.title;
     const controls = next.shortcuts.controls;
@@ -123,6 +125,23 @@ function announce(next: PageConfig, previous: PageConfig | null): void {
         : `Playing **${game}** with the **${next.preset.name}**.${tip}`,
     );
   }
+}
+
+/**
+ * Remote Play cannot tell which game is running, so say which preset is in use and how to
+ * change it (D44).
+ */
+function remoteAnnouncement(c: PageConfig): string {
+  const name = c.preset.name;
+  const { controls, nextPreset } = c.shortcuts;
+  if (c.reason !== 'assigned') {
+    return controls
+      ? `Remote Play is on your default, **${name}**. Press **${controls}** to pick your game.`
+      : `Remote Play is on your default, **${name}**. Pick your game in the ${BRAND.name} button.`;
+  }
+  return nextPreset
+    ? `Remote Play with **${name}**. **${nextPreset}** switches to the next preset.`
+    : `Remote Play with **${name}**.`;
 }
 
 function panelData(c: PageConfig): PanelData {
@@ -136,6 +155,9 @@ function panelData(c: PageConfig): PanelData {
     automaticName: c.automaticName,
     shortcuts: c.shortcuts,
     brand: BRAND.name,
+    pickNote: c.game?.remote
+      ? 'Remote Play does not say which game is running. Pick its preset here.'
+      : undefined,
   };
 }
 

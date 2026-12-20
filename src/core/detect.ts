@@ -64,6 +64,23 @@ export function parseGameUrl(href: string): PageGame | null {
   return null;
 }
 
+/** True on the Remote Play page that lists your consoles, before a session starts. */
+export function isRemotePlayList(href: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return false;
+  }
+  if (!HOSTS.has(url.hostname)) return false;
+  const lower = url.pathname
+    .split('/')
+    .filter(Boolean)
+    .map((p) => p.toLowerCase());
+  const last = lower[lower.length - 1];
+  return last === 'remoteplay' || (last === 'consoles' && lower.includes('play'));
+}
+
 /** True on pages where the user is playing, not browsing. */
 export function isPlaying(game: PageGame | null): boolean {
   return game?.kind === 'stream' || game?.kind === 'remote';

@@ -66,6 +66,12 @@ Read from the live bundles (`GameStreamBootstrapper`, `WebRtcStreamV1`, `gameStr
 - **Its own mouse and keyboard mode** (`MouseAndKeyboardManager`) needs Pointer Lock and Keyboard Lock permission, device support, and the title's mouse support or a developer setting. It asks for Pointer Lock with `unadjustedMovement` on a click on the stream in full screen, or from its "Return to full screen" toast. Ghostrol's native detection (D6) therefore works as before.
 - **Keys.** The player listens for `keydown` and `keyup` on `window` only when keyboard input is on for the title; the shell listens on `window` in the capture phase for menu navigation. Our capture listener is added at document start, so it runs first.
 
+## Remote Play facts and popular console games (read 2026-12-20)
+
+- **What it needs** (xbox.com Remote Play page, Xbox Support "How to set up remote play"): an Xbox Series X|S or Xbox One with remote features on (Settings, Devices & connections, Remote features, Enable remote features) and the power option on Sleep, so the browser can wake it. Guides differ on the power option's name by dashboard version (Sleep, Standby, Instant-on). Since April 2025 it runs in the browser on PC, and it can stream Xbox 360 and original Xbox games too. Xbox lists only a controller or touch controls as input, so there is no native keyboard and mouse.
+- **Popular games not in the cloud.** The most played Xbox games in 2025 charts (GTA V, Fortnite, Minecraft, Call of Duty, Roblox, EA Sports FC, Red Dead Redemption 2) and the big console releases (GTA 6, Elden Ring, Tekken 8, Street Fighter 6) were checked against the cloud catalog on 2026-12-20: Rockstar's games, Elden Ring, Tekken, Street Fighter, EA Sports FC, Rocket League, Destiny 2, Apex Legends, Overwatch, Roblox and the base Minecraft are not in it, so their players can only use them through Remote Play. Minecraft and Roblox run natively on a laptop with keyboard and mouse, so they gain little from a preset. Tuned presets were added for the rest that play well on keys and are not competitive shooters (D44, sources in PRESETS.md).
+- **The page cannot tell which game runs.** The Remote Play URL holds only the console ID, and the stream carries no title the page can read without reaching into the player (D35).
+
 ## Catalog sources
 
 Collection IDs from the `CloudAll`, `CloudMostPopular`, `CloudPlayWithMouseAndKeyboard` (and genre) enum in the xCloud bundle:

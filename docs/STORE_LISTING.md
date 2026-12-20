@@ -16,7 +16,7 @@ How people will find the extension, and the copy to use. Based on Chrome's own l
 The brand comes first, and the rest is the exact phrase people search for. It stays readable as a product name.
 
 **Summary (132 max):**
-`Play any Xbox Cloud Gaming game with your keyboard and mouse. Free, open source, presets for every game.`
+`Play Xbox Cloud Gaming and Remote Play with your keyboard and mouse. Free, open source, presets for every game.`
 
 **Category:** Games (where the competing extensions sit).
 
@@ -25,6 +25,8 @@ The brand comes first, and the rest is the exact phrase people search for. It st
 > Play Xbox Cloud Gaming (xCloud) with a keyboard and mouse. Ghostrol turns your keys and mouse into a virtual Xbox controller, so every cloud game works, including the ones without mouse support. It is free, has no account or trial, and never sends your data anywhere.
 >
 > It knows the game you start. Ghostrol reads the game from the page and loads a preset for it automatically: keys made for that game, or a layout for its genre. All 3,658 games in the Xbox Cloud Gaming catalog are covered, and Forza Horizon, Call of Duty, Helldivers 2, Cyberpunk 2077 and more have layouts made for them.
+>
+> Remote Play too. Have an Xbox at home? Start it from Chrome at play.xbox.com/remoteplay and Ghostrol works there as well, including games that are not in the cloud. GTA 6, GTA 5, Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6 have presets made for them. Remote Play does not tell the page which game is running, so you pick the preset once and the ones you use stay at the top. The Remote Play page in the Studio walks through setup.
 >
 > What you get:
 > • Keys that ease in, so steering and throttle feel analog, plus a hold key for half-strength movement when sneaking or lockpicking
@@ -39,11 +41,11 @@ The brand comes first, and the rest is the exact phrase people search for. It st
 >
 > How to use it: open xbox.com/play, start a game, and click the game to capture your mouse. Esc releases it. Alt+K turns Ghostrol off and on.
 >
-> Privacy: Ghostrol makes no network requests, has no analytics and only runs on Xbox Cloud Gaming pages. The code is open source on GitHub.
+> Privacy: Ghostrol makes no network requests, has no analytics and only runs on Xbox Cloud Gaming and Remote Play pages. The code is open source on GitHub.
 >
 > Ghostrol is not affiliated with Microsoft or Xbox.
 
-Phrases covered naturally: keyboard and mouse, Xbox Cloud Gaming, xCloud, Game Pass, virtual controller, controller emulator, preset, Chromebook (add a sentence once tested there).
+Phrases covered naturally: keyboard and mouse, Xbox Cloud Gaming, xCloud, Xbox Remote Play, GTA 6, Game Pass, virtual controller, controller emulator, preset, Chromebook (add a sentence once tested there).
 
 ## Images
 

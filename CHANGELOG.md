@@ -2,6 +2,16 @@
 
 What changed in each release. Every store upload needs a higher version than the last.
 
+## 0.1.9 (20 December 2026)
+
+- Remote Play has its own page in the Studio: how to set up your Xbox, the preset to use, and a Use button for every game made for Remote Play, GTA 6 first.
+- New presets for Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6, for playing them from your own Xbox. Each uses that game's own PC keys where it has them. The fighters put punches on U, I and O and kicks on J, K and L.
+- The presets you use for Remote Play stay at the top of the list, in the popup, the Studio and the in-game panel, and Alt+Period reaches them first.
+- In Remote Play, the popup and the in-game panel say why you pick the preset by hand: Remote Play does not tell the page which game is running. The start message says which preset is on and which key picks another.
+- The popup, with no game open, offers Remote Play next to Xbox Cloud Gaming, and on the Remote Play console list it says Ghostrol turns on once the stream starts.
+- Remote Play sessions now show in the recently played list.
+- GTA 6 labels name the hold actions, such as holding LB for the loadout and holding the D-pad in a car for the vehicle and partner menus.
+
 ## 0.1.8 (18 December 2026)
 
 - New presets for GTA 5, GTA 4, Bully and Red Dead Redemption, for playing them through Remote Play from your Xbox. Each uses that game's own PC keys, so if you played it on PC your hands already know it. Pick one once in the popup or the in-game panel and Remote Play remembers it.

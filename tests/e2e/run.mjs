@@ -394,6 +394,10 @@ try {
   const walk = await remote.evaluate(() => window.readPad());
   await remote.keyboard.up('KeyW');
   check('Remote Play starts on the default preset (W walks)', walk.axes[1] < 0 && walk.buttons[7] === 0);
+  const remoteToast = await until(async () =>
+    (await overlayElements(remote, 'toast')).found.find((el) => el.text.includes('Remote Play is on your default')),
+  );
+  check('Remote Play says the default is on and how to pick your game', !!remoteToast, remoteToast?.text);
   await worker.evaluate(() =>
     chrome.storage.sync.set({ assignments: { ':remote-play': 'game:gta-6:driving' } }),
   );
@@ -413,7 +417,65 @@ try {
     return assignments?.[':remote-play'] === 'game:gta-6';
   });
   check('Alt+Period in Remote Play flips GTA 6 from driving to on foot', flipped);
+
+  // The popup on a Remote Play tab says why a pick is needed, groups the presets, and a
+  // pick there joins the recent Remote Play picks (D44).
+  const remoteTab = await worker.evaluate(async () => {
+    for (const tab of await chrome.tabs.query({})) {
+      const session = await chrome.tabs.sendMessage(tab.id, { type: 'get-session' }).catch(() => null);
+      if (session?.url.includes('/remoteplay/')) return tab.id;
+    }
+    return undefined;
+  });
+  const remotePopup = await context.newPage();
+  await remotePopup.setViewportSize({ width: 360, height: 600 });
+  await remotePopup.goto(`chrome-extension://${extensionId}/popup.html?tab=${remoteTab}`);
+  const hinted = await until(() =>
+    remotePopup.getByText('Remote Play does not say which game is running').isVisible(),
+  );
+  check('the popup on Remote Play explains that the preset is picked by hand', hinted);
+  const groups = await remotePopup.evaluate(() =>
+    [...document.querySelectorAll('#preset optgroup')].map((g) => g.label),
+  );
+  check(
+    'the Remote Play preset list puts console games before the rest',
+    groups.includes('Made for console games') && groups.at(-1) === 'Other presets',
+    groups,
+  );
+  if (shots) {
+    await remotePopup.waitForTimeout(1200);
+    await remotePopup.screenshot({ path: join(shotDir, 'popup-remote.png') });
+  }
+  await remotePopup.selectOption('#preset', 'game:elden-ring');
+  const picked = await until(async () => {
+    const { remotePicks } = await worker.evaluate(() => chrome.storage.local.get('remotePicks'));
+    return remotePicks?.[0] === 'game:elden-ring';
+  });
+  check('a preset picked in the popup for Remote Play joins the recent picks', picked);
+  const recorded = await worker.evaluate(() => chrome.storage.local.get('recent'));
+  check(
+    'a Remote Play session is listed in recent games',
+    (recorded.recent ?? []).some((g) => g.key === ':remote-play'),
+    recorded.recent,
+  );
+  await remotePopup.close();
+
+  // The Studio's Remote Play page sets the preset with one click.
+  const remoteStudio = await context.newPage();
+  await remoteStudio.goto(`chrome-extension://${extensionId}/studio.html#remote`);
+  await remoteStudio.getByRole('button', { name: 'Use Tekken 8 for Remote Play' }).click();
+  const tekken = await until(async () => {
+    const { assignments } = await worker.evaluate(() => chrome.storage.sync.get('assignments'));
+    const { remotePicks } = await worker.evaluate(() => chrome.storage.local.get('remotePicks'));
+    return assignments?.[':remote-play'] === 'game:tekken-8' && remotePicks?.[0] === 'game:tekken-8';
+  });
+  check('Use in the Studio sets the Remote Play preset and remembers it', tekken);
+  const firstConsoleGame = await remoteStudio.locator('.console-name').first().textContent();
+  check('the Studio lists GTA 6 first among console games', firstConsoleGame === 'GTA 6', firstConsoleGame);
+  await remoteStudio.close();
+
   await worker.evaluate(() => chrome.storage.sync.remove('assignments'));
+  await worker.evaluate(() => chrome.storage.local.remove('remotePicks'));
   await remote.close();
 
   // Event-driven input (D36): the player never polls, so every change must arrive as a
@@ -780,7 +842,7 @@ try {
   if (shots) {
     const studio = await context.newPage();
     await studio.setViewportSize({ width: 1440, height: 960 });
-    for (const view of ['welcome', 'presets/game%3Aforza-horizon', 'games', 'settings']) {
+    for (const view of ['welcome', 'presets/game%3Aforza-horizon', 'games', 'remote', 'settings']) {
       await studio.goto(`chrome-extension://${extensionId}/studio.html#${view}`);
       await studio.waitForTimeout(500);
       await studio.screenshot({

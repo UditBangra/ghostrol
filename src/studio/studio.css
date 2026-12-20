@@ -836,6 +836,74 @@ h3 {
   justify-self: start;
   text-decoration: none;
 }
+.welcome-remote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.welcome-remote h2 {
+  margin-bottom: 4px;
+}
+.welcome-remote p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.welcome-remote .btn {
+  flex: none;
+  text-decoration: none;
+}
+
+/* Remote Play */
+.remote {
+  display: grid;
+  gap: 36px;
+  max-width: 940px;
+}
+.remote .view-head {
+  margin-bottom: 0;
+}
+.remote-pick {
+  display: grid;
+  gap: 12px;
+}
+.remote-pick h2,
+.remote-pick p {
+  margin: 0;
+}
+.remote-pick .select {
+  max-width: 420px;
+}
+.section-lede {
+  margin: -6px 0 12px;
+}
+.console-games {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.console-games li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--plate-line);
+}
+.console-name {
+  font-weight: 600;
+}
+.console-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.console-keys {
+  margin-left: 6px;
+  font-size: var(--text-sm);
+}
 
 @media (max-width: 1100px) {
   .editor-grid {
@@ -882,6 +950,11 @@ h3 {
   }
   .game-row .select {
     grid-column: 2;
+  }
+  .welcome-remote,
+  .console-games li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

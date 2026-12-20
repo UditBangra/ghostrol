@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Ghostrol: keyboard and mouse for Xbox Cloud Gaming (xCloud)</title>
-    <meta name="description" content="Play Xbox Cloud Gaming (xCloud) with a keyboard and mouse. Ghostrol is a free, open-source Chrome extension with keys made for every cloud game. No account, no tracking." />
+    <meta name="description" content="Play Xbox Cloud Gaming (xCloud) and Xbox Remote Play with a keyboard and mouse. Ghostrol is a free, open-source Chrome extension with keys made for every cloud game, plus GTA 6 and more on your own Xbox. No account, no tracking." />
     <meta
       name="keywords"
-      content="xCloud keyboard and mouse, Xbox Cloud Gaming keyboard and mouse, play xCloud without controller, Xbox Game Pass cloud keyboard mouse, xCloud mouse support, Chrome extension for Xbox Cloud Gaming, virtual Xbox controller, controller emulator, keyboard to controller, mouse aim xCloud, free xCloud extension, Ghostrol"
+      content="xCloud keyboard and mouse, Xbox Cloud Gaming keyboard and mouse, Xbox Remote Play keyboard and mouse, GTA 6 keyboard and mouse Xbox, play xCloud without controller, Xbox Game Pass cloud keyboard mouse, xCloud mouse support, Chrome extension for Xbox Cloud Gaming, virtual Xbox controller, controller emulator, keyboard to controller, mouse aim xCloud, free xCloud extension, Ghostrol"
     />
     <meta name="author" content="Udit Bangra" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -113,6 +113,14 @@
               },
               {
                 "@type": "Question",
+                "name": "Does it work with Xbox Remote Play?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Open play.xbox.com/remoteplay in Chrome and start your console. Remote Play does not tell the page which game is running, so you pick the preset once from the Ghostrol button or with Alt+C, and Ghostrol remembers the ones you use. GTA 6, GTA 5, Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6 have presets made for them."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Is Ghostrol free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -148,7 +156,7 @@
                 "name": "Does Ghostrol collect any data?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. It makes no network requests, has no analytics and runs only on Xbox Cloud Gaming pages. Your presets stay in your browser."
+                  "text": "No. It makes no network requests, has no analytics and runs only on Xbox Cloud Gaming and Remote Play pages. Your presets stay in your browser."
                 }
               },
               {
@@ -180,7 +188,7 @@
     <main class="wrap">
       <section class="hero">
         <div>
-          <p class="eyebrow">For Xbox Cloud Gaming (xCloud)</p>
+          <p class="eyebrow">For Xbox Cloud Gaming (xCloud) and Remote Play</p>
           <h1 class="wordmark">Ghostrol</h1>
           <p class="pitch">
             Play every cloud game with a <strong>keyboard and mouse</strong>. Ghostrol shows the game a
@@ -237,6 +245,52 @@
         </div>
       </section>
 
+      <section class="remote" aria-labelledby="remote-title">
+        <div>
+          <p class="eyebrow">Xbox Remote Play</p>
+          <h2 id="remote-title">Your own Xbox, too</h2>
+          <p>
+            Got an Xbox at home? Start it from Chrome with Remote Play and Ghostrol works there as well,
+            including games that are not in the cloud. Pick the preset once and it is remembered.
+          </p>
+          <ul class="game-chips" aria-label="Games with presets made for Remote Play">
+            <li>GTA 6</li>
+            <li>GTA 5</li>
+            <li>Red Dead Redemption 2</li>
+            <li>Elden Ring</li>
+            <li>EA Sports FC</li>
+            <li>Tekken 8</li>
+            <li>Street Fighter 6</li>
+          </ul>
+          <p class="soon">Needs an Xbox Series X|S or Xbox One with remote features turned on.</p>
+        </div>
+        <div class="plate" aria-label="Example: the GTA 6 preset">
+          <div class="rows">
+            <div class="row">
+              <span class="cap">W A S D</span><span class="btn-glyph wide">LS</span
+              ><span class="what">Move, Shift to run</span>
+            </div>
+            <div class="row">
+              <span class="cap">Left click</span><span class="btn-glyph wide">RT</span
+              ><span class="what">Shoot</span>
+            </div>
+            <div class="row">
+              <span class="cap">Right click</span><span class="btn-glyph wide">LT</span
+              ><span class="what">Aim</span>
+            </div>
+            <div class="row">
+              <span class="cap">F</span><span class="btn-glyph y">Y</span
+              ><span class="what">Enter a vehicle</span>
+            </div>
+            <div class="row">
+              <span class="cap">Space</span><span class="btn-glyph a">A</span
+              ><span class="what">Jump and climb</span>
+            </div>
+          </div>
+          <p class="plate-foot">GTA 6 preset, on foot. A driving preset puts the car on W and S.</p>
+        </div>
+      </section>
+
       <section class="points" aria-label="What you get">
         <article class="point">
           <h2>Free, start to finish</h2>
@@ -277,6 +331,10 @@
           <p>Add Ghostrol to Chrome, open xbox.com/play and start a game. Ghostrol shows the game a controller and loads keys made for it. Click the game to capture your mouse, and press Esc to release it.</p>
         </details>
         <details>
+          <summary>Does it work with Xbox Remote Play?</summary>
+          <p>Yes. Open play.xbox.com/remoteplay in Chrome and start your console. Remote Play does not tell the page which game is running, so you pick the preset once from the Ghostrol button or with Alt+C, and Ghostrol remembers the ones you use. GTA 6, GTA 5, Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6 have presets made for them.</p>
+        </details>
+        <details>
           <summary>Is Ghostrol free?</summary>
           <p>Yes. There is no trial, no account and no payment screen. The code is open source under the GNU GPL, version 3.</p>
         </details>
@@ -294,7 +352,7 @@
         </details>
         <details>
           <summary>Does Ghostrol collect any data?</summary>
-          <p>No. It makes no network requests, has no analytics and runs only on Xbox Cloud Gaming pages. Your presets stay in your browser.</p>
+          <p>No. It makes no network requests, has no analytics and runs only on Xbox Cloud Gaming and Remote Play pages. Your presets stay in your browser.</p>
         </details>
         <details>
           <summary>Does it work in Microsoft Edge?</summary>

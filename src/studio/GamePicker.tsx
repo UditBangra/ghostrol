@@ -115,9 +115,12 @@ export function GamePicker(props: {
           {!query.trim() && <li class="picker-note faint">Played recently</li>}
           {results.map((game, i) => {
             const added = props.picked.includes(game.key);
-            const detail = !game.game
-              ? 'Not in the catalog yet. Uses this name.'
-              : `${archetypeName(archetypeForGenres(game.game.genres))} layout`;
+            const detail =
+              game.key === REMOTE_PLAY_KEY
+                ? 'Games on your own Xbox'
+                : !game.game
+                  ? 'Not in the catalog yet. Uses this name.'
+                  : `${archetypeName(archetypeForGenres(game.game.genres))} layout`;
             return (
               <li key={game.key} role="option" aria-selected={i === active}>
                 <button

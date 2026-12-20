@@ -27,6 +27,30 @@ export interface GameInfo {
 /** Stored key for the preset picked for Remote Play. No normalized title can equal it. */
 export const REMOTE_PLAY_KEY = ':remote-play';
 
+/** How many presets picked for Remote Play are remembered. */
+export const MAX_REMOTE_PICKS = 6;
+
+/**
+ * Cleans the stored list of presets picked for Remote Play, newest first: ids only, each
+ * once, at most MAX_REMOTE_PICKS. Remote Play cannot tell games apart, so this list is how
+ * the games a player switches between stay near the top (D44).
+ */
+export function sanitizeRemotePicks(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const id of raw) {
+    if (typeof id !== 'string' || !id || id.length > 80 || out.includes(id)) continue;
+    out.push(id);
+    if (out.length === MAX_REMOTE_PICKS) break;
+  }
+  return out;
+}
+
+/** The list after a preset was used for Remote Play: it moves to the front. */
+export function withRemotePick(picks: readonly string[], presetId: string): string[] {
+  return sanitizeRemotePicks([presetId, ...picks]);
+}
+
 /** Remote Play stands in for a game, so a pick made there is remembered for next time. */
 export function remotePlayGame(): GameInfo {
   return {
@@ -55,6 +79,8 @@ export interface ResolveContext {
   assignments: Readonly<Record<string, string>>;
   defaultPresetId: string;
   autoDetect: boolean;
+  /** Presets used for Remote Play lately, newest first. */
+  remotePicks?: readonly string[];
 }
 
 export interface Resolution {
@@ -89,7 +115,8 @@ export function resolvePreset(game: GameInfo | null, ctx: ResolveContext): Resol
 
 /**
  * Presets worth offering for a game, best match first, without duplicates. Remote Play
- * cannot tell the game apart, so it offers every preset: yours, then games, then genres.
+ * cannot tell the game apart, so it offers every preset: the ones used there lately, then
+ * yours, then games, then genres.
  */
 export function candidatePresets(
   game: GameInfo | null,
@@ -109,6 +136,8 @@ export function candidatePresets(
         ...[...ctx.presets.keys()].filter((id) => id.split(':').slice(0, 2).join(':') === family),
       );
     }
+    // Then the games played there lately, so switching between them is a short trip.
+    if (game.remote) ids.push(...(ctx.remotePicks ?? []));
   }
   ids.push(ctx.defaultPresetId, ...userPresets.map((p) => p.id));
   if (game?.remote) {

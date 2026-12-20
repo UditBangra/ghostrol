@@ -18,6 +18,7 @@ import { archetypeName } from '../data/archetypes';
 import { GAMES } from '../data/games';
 import {
   deletePreset,
+  pickPreset,
   savePreset,
   saveSettings,
   setAssignment,
@@ -346,7 +347,7 @@ function UsedFor({ preset, state }: { preset: Preset; state: StoredState }) {
         label="Add a game"
         placeholder="Add a game"
         picked={picked}
-        onPick={(game) => void setAssignment(game.key, preset.id)}
+        onPick={(game) => void pickPreset(game.key, preset.id)}
       />
     </section>
   );

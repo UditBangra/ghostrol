@@ -93,6 +93,19 @@ export function WelcomeView({ fire }: { fire: FlameColor | null }) {
         </div>
       </section>
 
+      <section class="panel welcome-remote">
+        <div>
+          <h2>Got an Xbox at home?</h2>
+          <p class="dim">
+            {BRAND.name} also works with Remote Play, so you can play the games on your own console
+            in Chrome, including ones that are not on Xbox Cloud Gaming, like GTA 6.
+          </p>
+        </div>
+        <a class="btn" href="#remote">
+          Set up Remote Play
+        </a>
+      </section>
+
       <a class="btn primary" href="#presets">
         See the presets
       </a>

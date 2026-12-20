@@ -1,7 +1,7 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { usesMouse, type Preset } from '../core/preset';
-import { isPlaying } from '../core/detect';
+import { isPlaying, isRemotePlayList } from '../core/detect';
 import { candidatePresets } from '../core/resolve';
 import type { Target } from '../core/targets';
 import { TARGET_NAMES } from '../core/targets';
@@ -11,8 +11,8 @@ import { problemReportUrl } from '../shared/report';
 import {
   loadRecent,
   loadStats,
+  pickPreset,
   saveSettings,
-  setAssignment,
   setNativePreference,
   updateStats,
   type RecentGame,
@@ -22,7 +22,13 @@ import {
 import { Glyph, KeyList, Slider, Switch, Wordmark } from '../ui/components';
 import { FireBorder } from '../ui/FireBorder';
 import { useLayoutMap, usePressedInputs, useStoredState } from '../ui/hooks';
-import { editPreset, presetMap, REASON_TEXT, TARGET_GROUPS } from '../ui/library';
+import {
+  editPreset,
+  presetMap,
+  REASON_TEXT,
+  remoteChoiceGroups,
+  TARGET_GROUPS,
+} from '../ui/library';
 
 const POLL_MS = 1000;
 const REVIEW_AFTER_SESSIONS = 5;
@@ -79,7 +85,11 @@ export function Popup() {
       {session?.game ? (
         <GamePanel state={state} session={session} layout={layout} />
       ) : (
-        <IdlePanel state={state} onXbox={!!session} />
+        <IdlePanel
+          state={state}
+          onXbox={!!session}
+          consoleList={!!session && isRemotePlayList(session.url)}
+        />
       )}
       <Footer session={session} state={state} />
     </div>
@@ -116,9 +126,15 @@ function GamePanel(props: {
     assignments: state.assignments,
     defaultPresetId: state.settings.defaultPresetId,
     autoDetect: state.settings.autoDetect,
+    remotePicks: state.remotePicks,
   };
   const options = candidatePresets(game, ctx, state.presets);
   const assigned = state.assignments[game.key];
+  const option = (p: Preset) => (
+    <option key={p.id} value={p.id}>
+      {p.name}
+    </option>
+  );
 
   return (
     <main class="game">
@@ -151,18 +167,25 @@ function GamePanel(props: {
               value={assigned ?? ''}
               onChange={(e) => {
                 const value = (e.target as HTMLSelectElement).value;
-                void setAssignment(game.key, value || null);
+                void pickPreset(game.key, value || null);
               }}
             >
               <option value="">
                 Automatic ({presets.get(autoId(game, ctx))?.name ?? 'default'})
               </option>
-              {options.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
+              {game.remote
+                ? remoteChoiceGroups(options, state.remotePicks).map((group) => (
+                    <optgroup key={group.name} label={group.name}>
+                      {group.presets.map(option)}
+                    </optgroup>
+                  ))
+                : options.map(option)}
             </select>
+            {game.remote && (
+              <p class="pick-hint dim">
+                Remote Play does not say which game is running. Pick its preset here.
+              </p>
+            )}
             {state.nativePrefs[game.key] === 'emulate' && (
               <button class="link" onClick={() => void setNativePreference(game.key, null)}>
                 Go back to the game's own mouse support
@@ -268,26 +291,34 @@ function KeySheet({ preset, layout }: { preset: Preset; layout: ReturnType<typeo
   );
 }
 
-function IdlePanel({ state, onXbox }: { state: StoredState; onXbox: boolean }) {
+function IdlePanel(props: { state: StoredState; onXbox: boolean; consoleList: boolean }) {
+  const { state, onXbox, consoleList } = props;
   const [recent, setRecent] = useState<RecentGame[]>([]);
   const presets = useMemo(() => presetMap(state), [state]);
   useEffect(() => void loadRecent().then(setRecent), []);
+  const open = (url: string) => void chrome.tabs.create({ url });
   return (
     <main class="idle">
       <section class="title-block">
-        <h1 class="game-title wide">{onXbox ? 'Pick a game' : 'No game open'}</h1>
+        <h1 class="game-title wide">
+          {consoleList ? 'Pick your console' : onXbox ? 'Pick a game' : 'No game open'}
+        </h1>
         <p class="dim">
-          {onXbox
-            ? 'Launch any game and its keys load on their own.'
-            : `Start a game on Xbox Cloud Gaming and ${BRAND.name} loads the keys for it.`}
+          {consoleList
+            ? `${BRAND.name} turns on when Remote Play starts. Then pick the preset for your game here.`
+            : onXbox
+              ? 'Launch any game and its keys load on their own.'
+              : `Start a cloud game, or a game on your own Xbox with Remote Play, and ${BRAND.name} loads the keys for it.`}
         </p>
         {!onXbox && (
-          <button
-            class="btn primary"
-            onClick={() => void chrome.tabs.create({ url: 'https://www.xbox.com/play' })}
-          >
-            Open Xbox Cloud Gaming
-          </button>
+          <div class="title-actions">
+            <button class="btn primary" onClick={() => open(BRAND.cloudUrl)}>
+              Open Xbox Cloud Gaming
+            </button>
+            <button class="btn" onClick={() => open(BRAND.remotePlayUrl)}>
+              Remote Play
+            </button>
+          </div>
         )}
       </section>
 

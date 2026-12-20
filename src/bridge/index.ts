@@ -19,8 +19,9 @@ import {
 } from '../shared/messages';
 import {
   onStateChanged,
+  pickPreset,
   recordRecent,
-  setAssignment,
+  recordRemotePick,
   setNativePreference,
   saveSettings,
   loadStats,
@@ -95,10 +96,17 @@ async function resolve(): Promise<void> {
   }
 }
 
-/** Records the game once per play session, for the recent list and review prompt. */
+/**
+ * Records the game once per play session, for the recent list and review prompt. A Remote
+ * Play session also keeps the preset it starts with near the top of the list there, which
+ * is how a preset reached with the next preset shortcut is remembered (D44).
+ */
 async function noteSession(): Promise<void> {
-  if (!resolved?.game || page?.kind !== 'stream' || recordedFor === url) return;
+  if (!resolved?.game || !isPlaying(page) || recordedFor === url) return;
   recordedFor = url;
+  if (resolved.game.remote && resolved.reason === 'assigned') {
+    await recordRemotePick(resolved.preset.id);
+  }
   await recordRecent(resolved.game);
   const stats = await loadStats();
   await updateStats({ sessions: stats.sessions + 1 });
@@ -152,7 +160,7 @@ window.addEventListener('message', (event: MessageEvent) => {
     // or null for Automatic. Anything else would land in synced storage unchecked.
     const id = data.presetId;
     const offered = id === null || resolved.choices.some((c) => c.id === id);
-    if (offered) void setAssignment(resolved.game.key, id);
+    if (offered) void pickPreset(resolved.game.key, id);
   } else if (
     data.type === 'mouse-speed' &&
     resolved &&

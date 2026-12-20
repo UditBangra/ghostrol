@@ -25,6 +25,8 @@ export interface PanelData {
   automaticName: string;
   shortcuts: Shortcuts;
   brand: string;
+  /** A line above the presets, such as why Remote Play needs a pick. */
+  pickNote?: string | undefined;
 }
 
 export class ControlsPanel {
@@ -182,7 +184,8 @@ export class ControlsPanel {
     };
     choices.append(option(null, `Automatic (${data.automaticName})`));
     for (const choice of data.choices) choices.append(option(choice.id, choice.name));
-    side.append(h('section', '', h('h3', '', 'Preset'), choices));
+    const note = data.pickNote ? [h('p', 'pick-note', data.pickNote)] : [];
+    side.append(h('section', '', h('h3', '', 'Preset'), ...note, choices));
 
     const { mouse } = data.preset;
     if (mouse.target !== 'none') {

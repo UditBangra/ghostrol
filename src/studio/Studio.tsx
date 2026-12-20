@@ -5,6 +5,7 @@ import { useStoredState, useThumb } from '../ui/hooks';
 import { CreateView } from './CreateView';
 import { GamesView } from './GamesView';
 import { PresetsView } from './PresetsView';
+import { RemotePlayView } from './RemotePlayView';
 import { scrollToTop } from './scroll';
 import { SettingsView } from './SettingsView';
 import { WelcomeView } from './WelcomeView';
@@ -14,6 +15,7 @@ type Route =
   | { view: 'create' }
   | { view: 'presets'; id?: string }
   | { view: 'games' }
+  | { view: 'remote' }
   | { view: 'settings' };
 
 function parseHash(hash: string): Route {
@@ -21,6 +23,7 @@ function parseHash(hash: string): Route {
   if (view === 'welcome') return { view };
   if (view === 'create') return { view };
   if (view === 'games') return { view };
+  if (view === 'remote') return { view };
   if (view === 'settings') return { view };
   const id = rest.join('/');
   return id ? { view: 'presets', id: decodeURIComponent(id) } : { view: 'presets' };
@@ -34,6 +37,7 @@ const NAV = [
   { hash: 'presets', label: 'Presets' },
   { hash: 'create', label: 'Make a preset' },
   { hash: 'games', label: 'Games' },
+  { hash: 'remote', label: 'Remote Play' },
   { hash: 'settings', label: 'Settings' },
   { hash: 'welcome', label: 'Getting started' },
 ] as const;
@@ -87,6 +91,8 @@ export function Studio() {
           <CreateView state={state} />
         ) : route.view === 'games' ? (
           <GamesView state={state} />
+        ) : route.view === 'remote' ? (
+          <RemotePlayView state={state} />
         ) : route.view === 'settings' ? (
           <SettingsView state={state} />
         ) : (
