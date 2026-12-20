@@ -110,6 +110,7 @@ Owner's release decisions (2026-11-16, from the release guide answers): GPL-3.0 
 - [ ] Owner: upload `release/ghostrol-0.1.8.zip` to the Chrome Web Store, then answer the YouTube comment (superseded by 0.1.9, which includes it; the comment can still be answered)
 - [x] 0.1.9 (2026-12-20): Remote Play made a highlight (D44). A Remote Play page in the Studio with setup steps, the Remote Play preset and Use buttons for every console game; recent Remote Play picks first in every list; grouped lists in the popup and Studio; a start message and notes saying why the preset is picked by hand; Remote Play sessions in the recent list; presets for Red Dead Redemption 2, Elden Ring, EA Sports FC, Tekken 8 and Street Fighter 6; GTA 6 labels rechecked. Store listing, summary, site and README now mention Remote Play
 - [ ] Owner: upload `release/ghostrol-0.1.9.zip` to the Chrome Web Store, and paste the new description from `STORE_LISTING.md` into the listing (the summary comes from the manifest)
+- [x] GitHub Release v0.1.9 with the zip (2026-12-20), marked Latest, tag on 934e4e5 after CI passed
 - [x] GitHub Release v0.1.8 with the zip (2026-12-18), marked Latest, tag on 86fc5e6 after CI passed
 - [x] GitHub Release v0.1.7 with the zip (2026-12-12), tag on ef01230 after CI passed
 - [x] GitHub Release v0.1.6 with the zip (2026-12-11)
